@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Write Your Story</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Landing / Template Selection -->
+  <section id="landing" class="screen active">
+    <div class="hero">
+      <h1>Write Your Story</h1>
+      <p class="subtitle">Choose a template, fill in the blanks, and watch your story come to life!</p>
+    </div>
+    <div class="template-grid">
+      <button class="template-card" data-template="fantasy">
+        <div class="card-icon">&#x1F9D9;</div>
+        <h2>Fantasy Adventure</h2>
+        <p>Dragons, magic, and epic quests await. Craft your own legendary tale.</p>
+      </button>
+      <button class="template-card" data-template="mystery">
+        <div class="card-icon">&#x1F50D;</div>
+        <h2>Mystery</h2>
+        <p>Clues, suspects, and a crime to solve. Can your detective crack the case?</p>
+      </button>
+      <button class="template-card" data-template="biography">
+        <div class="card-icon">&#x1F4D6;</div>
+        <h2>Biography</h2>
+        <p>Tell the story of a real or imagined life full of triumphs and turning points.</p>
+      </button>
+    </div>
+  </section>
+
+  <!-- Prompt Form -->
+  <section id="prompts" class="screen">
+    <button id="back-btn" class="back-btn">&larr; Back</button>
+    <div class="prompt-container">
+      <h2 id="prompt-title"></h2>
+      <p class="prompt-instructions">Fill in each blank below, then hit <strong>Generate Story</strong>!</p>
+      <form id="prompt-form"></form>
+      <button id="generate-btn" class="generate-btn">Generate Story</button>
+    </div>
+  </section>
+
+  <!-- Story Output -->
+  <section id="story" class="screen">
+    <button id="story-back-btn" class="back-btn">&larr; Edit Answers</button>
+    <div class="story-container">
+      <h2 id="story-title"></h2>
+      <div id="story-text" class="story-text"></div>
+      <div class="story-actions">
+        <button id="copy-btn" class="action-btn">Copy to Clipboard</button>
+        <button id="new-story-btn" class="action-btn primary">Start a New Story</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
