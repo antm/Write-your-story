@@ -123,7 +123,11 @@ const storyTitle    = document.getElementById("story-title");
 const storyText     = document.getElementById("story-text");
 const storyBackBtn  = document.getElementById("story-back-btn");
 const copyBtn       = document.getElementById("copy-btn");
+const exportJsonBtn = document.getElementById("export-json-btn");
+const exportTxtBtn  = document.getElementById("export-txt-btn");
 const newStoryBtn   = document.getElementById("new-story-btn");
+const importBtn     = document.getElementById("import-btn");
+const importFile    = document.getElementById("import-file");
 
 let currentTemplate = null;
 
@@ -253,4 +257,75 @@ copyBtn.addEventListener("click", () => {
 newStoryBtn.addEventListener("click", () => {
   currentTemplate = null;
   showScreen(landingScreen);
+});
+
+// ---- Export / Import ----
+
+function downloadFile(filename, content, type) {
+  const blob = new Blob([content], { type });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// Export as JSON (re-importable)
+exportJsonBtn.addEventListener("click", () => {
+  const { answers } = collectAnswers();
+  const data = {
+    template: currentTemplate,
+    answers,
+    exportedAt: new Date().toISOString(),
+  };
+  const filename = `${templates[currentTemplate].title.toLowerCase().replace(/\s+/g, "-")}-story.json`;
+  downloadFile(filename, JSON.stringify(data, null, 2), "application/json");
+});
+
+// Export as plain text
+exportTxtBtn.addEventListener("click", () => {
+  const plainText = storyText.innerText;
+  const filename = `${templates[currentTemplate].title.toLowerCase().replace(/\s+/g, "-")}-story.txt`;
+  downloadFile(filename, plainText, "text/plain");
+});
+
+// Import story from JSON
+importBtn.addEventListener("click", () => importFile.click());
+
+importFile.addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (evt) => {
+    try {
+      const data = JSON.parse(evt.target.result);
+      if (!data.template || !templates[data.template] || !data.answers) {
+        alert("Invalid story file. Please select a file exported from Write Your Story.");
+        return;
+      }
+
+      // Open the template and fill in the answers
+      openTemplate(data.template);
+      const tpl = templates[data.template];
+      tpl.prompts.forEach(p => {
+        const input = document.getElementById(p.id);
+        if (input && data.answers[p.id] && data.answers[p.id] !== "___") {
+          input.value = data.answers[p.id];
+        }
+      });
+
+      // Auto-generate the story
+      generateStory();
+    } catch {
+      alert("Could not read this file. Make sure it's a valid story JSON.");
+    }
+  };
+  reader.readAsText(file);
+
+  // Reset so the same file can be re-imported
+  importFile.value = "";
 });

@@ -285,6 +285,17 @@ body {
   opacity: .9;
 }
 
+/* ===== Import Row ===== */
+.import-row {
+  text-align: center;
+  margin-top: 2rem;
+  margin-bottom: .5rem;
+}
+
+.import-btn {
+  min-width: 200px;
+}
+
 /* ===== Responsive ===== */
 @media (max-width: 540px) {
   .hero h1 {

@@ -14,6 +14,10 @@
       <h1>Write Your Story</h1>
       <p class="subtitle">Choose a template, fill in the blanks, and watch your story come to life!</p>
     </div>
+    <div class="import-row">
+      <button id="import-btn" class="action-btn import-btn">Import a Saved Story</button>
+      <input type="file" id="import-file" accept=".json" hidden>
+    </div>
     <div class="template-grid">
       <button class="template-card" data-template="fantasy">
         <div class="card-icon">&#x1F9D9;</div>
@@ -52,6 +56,8 @@
       <div id="story-text" class="story-text"></div>
       <div class="story-actions">
         <button id="copy-btn" class="action-btn">Copy to Clipboard</button>
+        <button id="export-json-btn" class="action-btn">Export Story File</button>
+        <button id="export-txt-btn" class="action-btn">Download as Text</button>
         <button id="new-story-btn" class="action-btn primary">Start a New Story</button>
       </div>
     </div>
